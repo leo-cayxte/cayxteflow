@@ -1,10 +1,12 @@
+<p><img src="assets/icon.svg" width="72" height="72" alt="CAYXTE Flow 图标"></p>
+
 # CAYXTE Flow
 
-给独立开发者和小团队使用的 Agent Skill。拿到一句项目设想时，把它整理为范围、任务和可验证的交付。接手续做时，从仓库已有规格、任务和测试继续。
+CAYXTE Flow v0.2.0 帮独立开发者和小团队验收网站、App 或小工具。它运行项目检查，给网站截手机和电脑两种尺寸的图，并生成一页报告。进度留在项目的 `FLOW.md`，换会话或换 Agent 可以接着做。
 
 ## 在 Agent 中安装
 
-取得完整的 `cayxteflow` 文件夹。从本仓库安装时，使用 `skills/cayxteflow` 目录。安装时保留 `SKILL.md`、`references/` 和 `assets/` 的相对位置。
+取得完整的 `cayxteflow` 文件夹。从本仓库安装时，使用 `skills/cayxteflow` 目录。安装时保留 `SKILL.md`、`references/`、`assets/` 和 `scripts/` 的相对位置。
 
 在 macOS 或 Linux 终端运行以下命令，把两个路径替换为解压或取得的 Skill 目录及目标项目根目录。然后从表中选择一条安装命令。Windows 也可按表中的目录用资源管理器复制完整文件夹。
 
@@ -57,7 +59,7 @@ zip -r cayxteflow-workbuddy.zip cayxteflow/ -x '*/.DS_Store' '*/__pycache__/*'
 
 ### 卸载、验证与升级
 
-Codex CLI 已完成本地加载和两条案例实跑。Gemini CLI 已实测安装并列出 Skill。OpenCode v2.4.4 已通过启动完成的服务验证列表和正文读取。DeepSeek Harness 0.2.2-rc.5 的后台入口和 WorkBuddy 5.5.4 随附的 Code CLI 已用本地测试模型验证安装、调用和卸载。WorkBuddy 桌面上传和桌面会话待实测。Claude Code、Cursor 和 VS Code Copilot 的步骤已核对官方文档。
+v0.1 的宿主验证覆盖以下入口。Codex CLI 已完成本地加载和案例实跑。Gemini CLI 已实测安装并列出 Skill。OpenCode v2.4.4 已通过启动完成的服务验证列表和正文读取。DeepSeek Harness 0.2.2-rc.5 的后台入口和 WorkBuddy 5.5.4 随附的 Code CLI 已用本地测试模型验证安装、调用和卸载。WorkBuddy 桌面上传和桌面会话待实测。Claude Code、Cursor 和 VS Code Copilot 的步骤已核对官方文档。
 
 临时试用结束后，从安装路径移除对应的 `cayxteflow` 目录。WorkBuddy 桌面上传的副本在「已安装」中通过「…」→「卸载」移除。关闭原会话并新建会话，确认同名 Skill 已从列表消失。保留长期使用的副本时，每个宿主只保留一个该 Skill 的有效安装位置。
 
@@ -65,20 +67,18 @@ Codex CLI 已完成本地加载和两条案例实跑。Gemini CLI 已实测安�
 
 ## 从哪里开始
 
-先通过所用 Agent 的调用方式选中 Skill，再发送以下请求。
+加载 Skill 后，发送一个口令。
 
-| 当前情况 | 请求示例 | 参考案例 |
-| --- | --- | --- |
-| 只有一句想法 | 我想做一个统计桌游报名候补人数的小工具。先写首版范围、需求和验收标准。 | [从一句需求到交付](examples/new-project/README.md) |
-| 已有仓库和规格 | 按仓库现有规格修复候补状态的大小写处理，执行相关测试并记下结果。 | [在已有仓库中接续](examples/existing-repo/README.md) |
+| 口令 | 结果 |
+| --- | --- |
+| `开工 做一个咖啡店官网` | 写入范围、检查清单和 `FLOW.md`，等你确认后开始实现。 |
+| `验收` | 运行项目检查、截图、生成 `report.html`，并记录实际结果。 |
+| `接着干` | 对照 `FLOW.md` 和 Git 状态汇报三行，接着完成下一项。 |
+| `改需求 加一个营业时间` | 先更新要求和受影响的检查，再修改并重测。 |
 
-完整路径是立项与范围、需求与验收、按需设计或技术方案、任务与实现交接、验收与复盘。小改动可以直接关联既有需求、修改和测试。只需分析、方案或提示词时，可以直接交付对应产物。
+用[咖啡店案例](examples/coffee-site/README.md)练习开工、发现手机端横向滚动和修复后重测。运行检查发现及报告脚本需要 Python 3，读取 `pyproject.toml` 需要 Python 3.11 或更新版本。网站拍图使用 Node.js 和项目已有的 Playwright 与 Chromium。缺少浏览器依赖时报告仍可生成，截图项记录为「没测」。
 
-首次实现交付时同步实际用法与验收结果。开发中收到明确的新要求时，先更新原规格和受影响的任务、验收标准，再按新口径实现。
-
-[Skill 入口](skills/cayxteflow/SKILL.md)提供工作步骤和模板入口。Skill 只需要读取项目材料，宿主可用时按本次授权写文件或运行验证。项目状态可以用普通文本维护。已有 Spec Kit 等工具产出的规格也可直接沿用。 [Agent Skills 规范](https://agentskills.io/specification)
-
-CAYXTE Flow Pro 面向已有多个 Agent 参与交付的团队，提供任务编排、工作区交接、候选提交汇总、失败恢复及独立复核模板。
+CAYXTE Flow Pro 提供几个 AI 分工、换模型复核、上线前产品走查和发布回滚卡。
 
 ## 许可证
 

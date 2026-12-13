@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>$project · 验收报告</title>
+  <style>
+    body { font: 1rem/1.6 system-ui, sans-serif; color: #182028; margin: 2rem auto; padding: 0 1rem; max-width: 64rem; overflow-wrap: anywhere; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { text-align: left; vertical-align: top; border: 1px solid #cad1d8; padding: .5rem; }
+    th { background: #eff2f5; }
+    figure { margin: 1rem 0; }
+    img { display: block; max-width: 100%; height: auto; border: 1px solid #cad1d8; }
+    figcaption { margin-top: .25rem; }
+  </style>
+</head>
+<body>
+  <h1>$project · 验收报告</h1>
+  <p>版本 $version · <strong>$summary</strong></p>
+  <h2>检查结果</h2>
+  <table>
+    <thead><tr><th>编号</th><th>检查</th><th>结果</th><th>实际结果或没测的原因</th></tr></thead>
+    <tbody>$rows</tbody>
+  </table>
+  <h2>截图</h2>
+  $screenshots
+  <h2>没测的项目</h2>
+  $untested
+</body>
+</html>
